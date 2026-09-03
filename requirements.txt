@@ -1,0 +1,4 @@
+# Runtime dependencies for src/generate_sample_data.py and src/analyze_sales.py
+pandas>=2.2,<3.0
+numpy>=1.26,<3.0
+SQLite.SQLite
