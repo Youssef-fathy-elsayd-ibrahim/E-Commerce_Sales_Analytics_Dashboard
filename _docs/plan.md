@@ -2,7 +2,7 @@
 
 ## Phase 1: Validate and Standardise Data
 
-1. Define the raw and processed data dictionary.
+1. Define the raw and processed data dictionary. This is maintained in `_docs/data_dictionary.md`.
 2. Add input validation for required columns, data types, duplicate rows, and invalid values.
 3. Standardise customer identity so each `customer_id` maps to one customer name.
 4. Add mappings for Kaggle Superstore and Online Retail source files.

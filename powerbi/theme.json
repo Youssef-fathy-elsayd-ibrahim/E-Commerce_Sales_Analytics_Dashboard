@@ -1,0 +1,38 @@
+{
+  "name": "E-Commerce Signal",
+  "dataColors": [
+    "#0F766E",
+    "#EA580C",
+    "#2563EB",
+    "#CA8A04",
+    "#BE123C",
+    "#475569",
+    "#16A34A",
+    "#7C3AED"
+  ],
+  "background": "#F8FAFC",
+  "foreground": "#172033",
+  "tableAccent": "#0F766E",
+  "textClasses": {
+    "title": {
+      "fontFace": "Aptos Display",
+      "fontSize": 16,
+      "color": "#172033"
+    },
+    "header": {
+      "fontFace": "Aptos",
+      "fontSize": 11,
+      "color": "#475569"
+    },
+    "callout": {
+      "fontFace": "Aptos Display",
+      "fontSize": 28,
+      "color": "#172033"
+    },
+    "label": {
+      "fontFace": "Aptos",
+      "fontSize": 10,
+      "color": "#475569"
+    }
+  }
+}

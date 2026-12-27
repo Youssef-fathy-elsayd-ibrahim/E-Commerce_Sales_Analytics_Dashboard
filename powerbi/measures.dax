@@ -1,0 +1,41 @@
+Revenue = SUM(fact_sales[revenue])
+
+Profit = SUM(fact_sales[profit])
+
+Orders = DISTINCTCOUNT(fact_sales[order_id])
+
+Units Sold = SUM(fact_sales[quantity])
+
+Customers = DISTINCTCOUNT(fact_sales[customer_id])
+
+Average Order Value = DIVIDE([Revenue], [Orders])
+
+Profit Margin = DIVIDE([Profit], [Revenue])
+
+Revenue per Customer = DIVIDE([Revenue], [Customers])
+
+Revenue YoY =
+VAR CurrentRevenue = [Revenue]
+VAR PriorRevenue = CALCULATE([Revenue], DATEADD(date_dimension[date], -1, YEAR))
+RETURN
+    CurrentRevenue - PriorRevenue
+
+Revenue YoY % =
+DIVIDE([Revenue YoY], CALCULATE([Revenue], DATEADD(date_dimension[date], -1, YEAR)))
+
+Profit YoY % =
+VAR PriorProfit = CALCULATE([Profit], DATEADD(date_dimension[date], -1, YEAR))
+RETURN
+    DIVIDE([Profit] - PriorProfit, PriorProfit)
+
+Selected Country Revenue =
+CALCULATE([Revenue], ALLSELECTED(fact_sales[country]))
+
+Top Product Revenue =
+MAXX(VALUES(fact_sales[product_name]), [Revenue])
+
+At Risk Customers =
+CALCULATE(
+    DISTINCTCOUNT(customer_segments[customer_id]),
+    customer_segments[segment] = "At Risk"
+)

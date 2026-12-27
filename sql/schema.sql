@@ -11,7 +11,8 @@ CREATE TABLE IF NOT EXISTS fact_sales (
     unit_price NUMERIC NOT NULL,
     discount NUMERIC DEFAULT 0,
     revenue NUMERIC NOT NULL,
-    profit NUMERIC NOT NULL
+    profit NUMERIC NOT NULL,
+    year_month TEXT NOT NULL
 );
 
 CREATE INDEX IF NOT EXISTS idx_fact_sales_date ON fact_sales(order_date);

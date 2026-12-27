@@ -19,7 +19,12 @@ def main() -> None:
         "unit_price": [28, 89, 42, 36, 65, 149, 72, 31, 12, 220, 410, 118],
         "margin": [0.36, 0.31, 0.29, 0.34, 0.28, 0.25, 0.30, 0.35, 0.42, 0.18, 0.16, 0.27],
     })
+    customers = pd.DataFrame({
+        "customer_id": [f"C{i:04d}" for i in range(1, 801)],
+        "customer_name": [f"Customer {i:04d}" for i in range(1, 801)],
+    })
     product = products.iloc[rng.integers(0, len(products), rows)].reset_index(drop=True)
+    customer = customers.iloc[rng.integers(0, len(customers), rows)].reset_index(drop=True)
     quantity = rng.integers(1, 7, rows)
     discount = rng.choice([0.0, 0.05, 0.10, 0.15, 0.20], rows, p=[.45, .20, .18, .10, .07])
     revenue = (product.unit_price.to_numpy() * quantity * (1 - discount)).round(2)
@@ -27,8 +32,8 @@ def main() -> None:
     orders = pd.DataFrame({
         "order_id": [f"ORD-{i:05d}" for i in rng.integers(1, 2_100, rows)],
         "order_date": pd.Timestamp("2024-01-01") + pd.to_timedelta(rng.integers(0, 731, rows), unit="D"),
-        "customer_id": [f"C{i:04d}" for i in rng.integers(1, 801, rows)],
-        "customer_name": [f"Customer {i:04d}" for i in rng.integers(1, 801, rows)],
+        "customer_id": customer.customer_id,
+        "customer_name": customer.customer_name,
         "country": rng.choice(["United States", "United Kingdom", "Germany", "Canada", "Australia", "France"], rows, p=[.40, .16, .14, .11, .10, .09]),
         "product_id": product.product_id, "product_name": product.product_name, "category": product.category,
         "quantity": quantity, "unit_price": product.unit_price, "discount": discount, "revenue": revenue, "profit": profit,
