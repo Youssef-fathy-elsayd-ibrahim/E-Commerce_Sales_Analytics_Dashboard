@@ -10,9 +10,11 @@
 venv/
 env/
 ENV/
+.conda/
 __pycache__/
 *.py[cod]
 *$py.class
+.uv/
 
 # Python tooling
 .pytest_cache/
@@ -28,6 +30,7 @@ build/
 dist/
 *.egg-info/
 pip-wheel-metadata/
+pyrightconfig.json
 
 # Jupyter
 .ipynb_checkpoints/
@@ -41,11 +44,14 @@ data/processed/*
 *.sqlite
 *.sqlite3
 *.log
+*.tmp
+*.temp
 
 # Power BI local artifacts
 *.pbix
 *.pbit
 *.pbix~
+*.pbids
 
 # Editors and operating systems
 .vscode/
@@ -54,3 +60,4 @@ data/processed/*
 .DS_Store
 Thumbs.db
 Desktop.ini
+Thumbs.db:encryptable
